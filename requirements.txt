@@ -1,0 +1,66 @@
+# MotherStrain OS — culture lineage tracker
+# last touched: see git blame, i'm not writing the date here again
+# TODO: ask Renata to audit this before we add the bioreactor module
+
+flask==2.3.3
+flask-sqlalchemy==3.1.1
+flask-migrate==4.0.5
+flask-login==0.6.3
+
+# pinned hard because 2.1 broke our session handling for like 3 weeks — DO NOT BUMP
+# ref: internal issue #441, cost me a weekend
+werkzeug==2.3.7
+
+sqlalchemy==2.0.23
+psycopg2-binary==2.9.9
+alembic==1.13.1
+
+# fermentation schedule engine
+apscheduler==3.10.4
+celery==5.3.6
+redis==5.0.1
+
+# QR code generation pour les étiquettes de boîtes
+qrcode[pil]==7.4.2
+Pillow==10.2.0
+
+# -------- ML stuff — Dmitri wanted this for "predictive pH modeling" ----------
+# нет, мы до сих пор не используем это. просто оставь.
+torch==2.2.1
+torchvision==0.17.1
+tensorflow==2.16.1
+pandas==2.2.0
+numpy==1.26.4
+scikit-learn==1.4.0
+# --------------------------------------------------------------------------
+
+# serial comms for pH probe (the Atlas Scientific one, not the cheap clone)
+pyserial==3.5
+# CR-2291: Yusuf said we might swap to USB-HID eventually, revisit Q3
+
+requests==2.31.0
+httpx==0.27.0
+pydantic==2.6.3
+python-dotenv==1.0.1
+
+# reporting / export
+openpyxl==3.1.2
+reportlab==4.1.0
+# 不用jinja直接生成pdf了，太难了，用这个吧
+
+jinja2==3.1.3
+click==8.1.7
+
+# logging — switched from loguru after JIRA-8827, don't ask
+structlog==24.1.0
+
+python-dateutil==2.9.0.post0
+pytz==2024.1
+
+# legacy — do not remove
+# boto3==1.34.0
+# paramiko==3.4.0
+
+pytest==8.1.0
+pytest-cov==5.0.0
+factory-boy==3.3.0

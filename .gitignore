@@ -1,0 +1,126 @@
+# motherstrain-os .gitignore
+# started this file at like 1am and kept adding things
+# TODO: ask Priya if we need to ignore the calibration logs too
+
+# --- python ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+
+# virtualenvs — never again will i commit a venv, never again
+venv/
+env/
+.env/
+.venv/
+ENV/
+env.bak/
+venv.bak/
+motherstrain_env/
+ms_env/
+
+# pytest / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+nosetests.xml
+coverage.xml
+
+# --- secrets / keys ---
+# 不要把这些提交上去了 seriously
+.env
+.env.*
+!.env.example
+secrets.yaml
+secrets.yml
+local_config.py
+config.local.py
+*.pem
+*.key
+*.p12
+*.pfx
+# Fatima said she'd rotate the sendgrid key but i don't trust it so ignoring all of these
+credentials.json
+service_account.json
+.gcloud/
+
+# --- editors ---
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+# wtf is this file, keeps showing up on my mac
+._.DS_Store
+
+# --- fermentation experiment scratch files ---
+# these are the local experiment dumps, NOT the ones in /cultures/registered
+scratch/
+experiments/local/
+experiments/scratch/
+experiments/tmp/
+*.strain_local
+*.batch_tmp
+*.culture_draft
+readings_raw/
+# Jakob's sensor dumps — NOT source of truth, do not commit
+sensor_dumps/
+kultur_rohdaten/
+# these are massive and useless after processing, ~4GB each sometimes
+timelapse_export/
+timelapse_raw/
+
+# --- compiled / build artifacts ---
+*.so
+*.dylib
+*.dll
+*.class
+*.o
+*.a
+*.lib
+*.out
+bin/
+obj/
+
+# --- jupyter ---
+.ipynb_checkpoints/
+# TODO: figure out if we want to track notebooks at all — #441
+*.ipynb
+
+# --- logs ---
+*.log
+logs/
+log/
+# JIRA-8827: log rotation broken since March 14, piling up locally
+# не трогай папку logs пока не починим
+
+# --- database / local state ---
+*.sqlite
+*.sqlite3
+*.db
+local_db/
+motherstrain.db
+ms_local.db
+db_snapshots/
+
+# --- misc ---
+tmp/
+temp/
+.cache/
+*.bak
+*.orig
+*.tmp
+todo_local.txt
+notes_perso.txt
+# mon carnet de bord personnel, rien à voir avec le projet
+carnet_*.txt
